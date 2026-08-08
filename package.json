@@ -1,0 +1,40 @@
+{
+  "name": "zelo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "daemon": "node --env-file=.env packages/daemon/src/main.ts",
+    "web": "pnpm --filter @zelo/web dev",
+    "bridge": "cd Zelo/whatsapp-bridge && go run main.go",
+    "dev": "node scripts/dev.ts",
+    "eval": "node --env-file=.env packages/daemon/src/bin/eval.ts",
+    "style": "node --env-file=.env packages/daemon/src/bin/style.ts",
+    "status": "node --env-file=.env scripts/status.ts",
+    "calendar:setup": "node --env-file=.env scripts/calendar-setup.ts",
+    "demo:seed": "node scripts/seed-demo.ts",
+    "demo:panel": "ZELO_DB=data/demo-zelo.db node --env-file=.env scripts/seed-panel.ts",
+    "launchd:install": "node scripts/install-launchd.ts",
+    "launchd:uninstall": "node scripts/install-launchd.ts --uninstall",
+    "db:init": "node --env-file=.env packages/core/src/bin/init-db.ts",
+    "db:wal": "node --env-file=.env packages/core/src/bin/enable-wal.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p packages/web",
+    "test": "ZELO_DB=data/test-zelo.db node --test --test-concurrency=1 'packages/*/src/**/*.test.ts'",
+    "senha": "node --env-file=.env scripts/set-password.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.2",
+    "qrcode": "^1.5.4",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.223",
+    "@anthropic-ai/sdk": "^0.115.0",
+    "@cocal/google-calendar-mcp": "^2.6.2",
+    "@zelo/core": "workspace:*",
+    "server-only": "^0.0.1"
+  }
+}

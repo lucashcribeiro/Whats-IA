@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+
+    // A estrutura de symlinks do pnpm quebra a descoberta automática de
+    // typeRoots — sem isto, @types/node não é encontrado.
+    "types": ["node"],
+
+    // Node 25 roda .ts direto via type stripping — nada de emitir JS.
+    // "erasableSyntaxOnly" proíbe enum/namespace/parameter properties,
+    // que o stripper não consegue apagar.
+    "noEmit": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true
+  }
+}

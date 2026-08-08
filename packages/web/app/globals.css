@@ -1,0 +1,1046 @@
+/* Identidade visual Vetor.
+   Carvão #171717, creme #F0EEE8, laranja #E04A1F sobre fundo bege.
+   Space Grotesk nos títulos, Work Sans no corpo, JetBrains Mono nos rótulos. */
+
+:root {
+  --ink: #171717;
+  --cream: #f0eee8;
+  --orange: #e04a1f;
+  --sand: #e7e4dd;
+  --paper: #faf9f5;
+  --stone: #7a756c;
+  --stone-light: #c9c4b8;
+  --red: #b3261e;
+  --blue: #3b6fd4;
+  --green: #4d8b5f;
+
+  --bg: var(--sand);
+  --surface: var(--paper);
+  --surface-2: #efece5;
+  --border: #d8d4ca;
+  --text: var(--ink);
+  --text-dim: #56524b;
+  --text-faint: var(--stone);
+
+  --accent: var(--orange);
+  --ok: var(--green);
+  --warn: #a8681a;
+  --danger: var(--red);
+
+  --radius: 10px;
+  --sidebar-w: 208px;
+
+  /*
+   * Escala de espaçamento em múltiplos de 4.
+   *
+   * Antes cada margem era escolhida sozinha — 3px aqui, 9px ali, 13px acolá — e
+   * o desalinhamento de um ou dois pixels entre blocos vizinhos é exatamente o
+   * que faz uma tela parecer torta sem que se saiba apontar onde. Seis degraus
+   * cobrem tudo; qualquer valor fora deles precisa de motivo.
+   */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+}
+
+/*
+ * Tema escuro em duas situações: quando o sistema pede e o Lucas não escolheu
+ * claro, e quando ele escolhe escuro de propósito. As duas regras repetem os
+ * mesmos valores porque CSS não tem como reaproveitar um bloco de declarações
+ * entre seletores diferentes — e um `light-dark()` deixaria cada cor com duas
+ * versões embutidas, mais difícil de ler do que esta repetição.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--ink);
+    --surface: #1e1e1e;
+    --surface-2: #262626;
+    --border: #333330;
+    --text: var(--cream);
+    --text-dim: #b5b0a6;
+    --text-faint: #8a857c;
+
+    --accent: #f4703f;
+    --ok: #6fbf88;
+    --warn: #d9a441;
+    --danger: #ff8a80;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: var(--ink);
+  --surface: #1e1e1e;
+  --surface-2: #262626;
+  --border: #333330;
+  --text: var(--cream);
+  --text-dim: #b5b0a6;
+  --text-faint: #8a857c;
+
+  --accent: #f4703f;
+  --ok: #6fbf88;
+  --warn: #d9a441;
+  --danger: #ff8a80;
+}
+
+/* Diz ao navegador em que tema pintar scrollbars, campos e menus nativos —
+   sem isso um select do sistema aparece branco no meio da tela escura. */
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  /* A janela não rola: quem rola é a coluna de conteúdo. Sem isto, a barra da
+     página e a da lista disputam a roda do mouse e o usuário nunca sabe qual
+     vai se mexer. */
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--text); text-decoration: none; }
+a:hover { color: var(--accent); }
+
+/* ------------------------------------------------------------------ layout */
+
+.shell { display: flex; height: 100vh; overflow: hidden; }
+
+/* Fixa e independente: a barra nunca rola junto com o conteúdo, mesmo com
+   centenas de conversas na lista ao lado. */
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  height: 100vh;
+  /* Rola por dentro apenas se a janela for baixa demais; no uso normal cabe. */
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  padding: var(--sp-5) var(--sp-3) var(--sp-4);
+  background: var(--ink);
+  color: var(--cream);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.brand {
+  font-family: var(--font-display), sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+  padding: 0 var(--sp-2) var(--sp-1);
+  line-height: 1;
+}
+.brand small {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--orange);
+  text-transform: lowercase;
+}
+
+.nav-link {
+  display: block;
+  padding: 7px 9px;
+  border-radius: 7px;
+  color: rgba(240, 238, 232, 0.62);
+  font-size: 13.5px;
+}
+.nav-link:hover { background: rgba(240, 238, 232, 0.07); color: var(--cream); }
+.nav-link.active {
+  background: rgba(240, 238, 232, 0.1);
+  color: var(--cream);
+  font-weight: 500;
+  /* A barra laranja marca a página atual sem depender só de contraste. */
+  box-shadow: inset 2px 0 0 var(--orange);
+}
+
+/* A coluna de conteúdo é a única superfície que rola nas páginas comuns. */
+.main {
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: var(--sp-5) var(--sp-6) var(--sp-6);
+  display: flex;
+  flex-direction: column;
+}
+.main > * { max-width: 1120px; width: 100%; }
+
+/*
+ * Num flex column os filhos encolhem para caber no container em vez de fazê-lo
+ * rolar. Era o que fazia a tabela de "Resto do dia" espremer de 304px para 172
+ * e esconder linhas por dentro — com a página inteira sem barra de rolagem,
+ * dando a impressão de que não havia mais nada embaixo.
+ *
+ * `.fill-height` é a exceção deliberada: ali a página é que divide a altura.
+ */
+.main > *:not(.fill-height) { flex-shrink: 0; }
+
+/*
+ * Páginas que preenchem a altura (a conversa) desligam o scroll da coluna e
+ * passam a régua adiante: o único elemento rolável vira o histórico de
+ * mensagens, com cabeçalho e caixa de texto ancorados. Um scroll, um lugar.
+ */
+.main:has(.fill-height) { overflow: hidden; padding-bottom: 22px; }
+.fill-height {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.fill-height .chat-scroll { flex: 1; min-height: 0; max-height: none; }
+
+h1 {
+  font-family: var(--font-display), sans-serif;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--sp-1);
+}
+
+/*
+ * Num container flex as margens verticais NÃO colapsam — somam.
+ *
+ * `.main` é flex column, então a margem de baixo do bloco anterior se somava à
+ * de cima do h2: 40px depois de um bloco, 32px depois de um card. Dois espaços
+ * diferentes antes de títulos do mesmo nível. Zerar a margem no ponto de
+ * contato deixa o h2 como único responsável pelo intervalo.
+ */
+.main > *:has(+ h2) { margin-bottom: 0; }
+
+/* O <p> carrega margem própria do navegador, que num flex column se soma à do
+   h2 em vez de colapsar. */
+h2 + p { margin-top: 0; }
+
+h2 {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+  margin: var(--sp-5) 0 var(--sp-2);
+}
+
+/* ------------------------------------------------------------------- cards */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--sp-3) var(--sp-4);
+  margin-bottom: var(--sp-2);
+}
+
+.grid { display: grid; gap: var(--sp-2); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); }
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px 15px;
+}
+.stat-value {
+  font-family: var(--font-display), sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+.stat-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 3px;
+}
+.stat-note { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+
+/* ------------------------------------------------------------------ tables */
+
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th {
+  text-align: left;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+}
+td { padding: 9px 11px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--surface-2); }
+.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--font-mono), monospace; font-size: 12px; }
+
+.table-wrap {
+  overflow-x: auto;
+  /* Explícito: declarar só `overflow-x: auto` faz o navegador tratar o eixo Y
+     como `auto` também, criando uma barra vertical fantasma dentro de cada
+     tabela — exatamente a duplicação de scroll que queremos evitar. */
+  overflow-y: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* Só a lista de conversas rola por dentro: é a única longa o bastante para
+   justificar uma barra própria. */
+/*
+ * Teto para tabelas que crescem sem fim (a lista de conversas, com centenas de
+ * linhas). Nas páginas onde a tabela é a última seção, o teto escondia linhas
+ * dentro dela enquanto a página nem rolava — duas barras disputando, e o
+ * usuário sem saber que havia mais embaixo. Ali usa-se `.table-livre`.
+ */
+.table-scroll { max-height: 62vh; overflow-y: auto; }
+.table-livre { max-height: none; overflow-y: visible; }
+.table-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
+  /* border-bottom não acompanha th sticky — o shadow desenha a linha. */
+  box-shadow: inset 0 -1px 0 var(--border);
+}
+
+/* ------------------------------------------------------------------- chips */
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  white-space: nowrap;
+  border: 1px solid var(--border);
+}
+.badge-ok { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); border-color: color-mix(in srgb, var(--ok) 32%, transparent); }
+.badge-warn { background: color-mix(in srgb, var(--warn) 15%, transparent); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 32%, transparent); }
+.badge-danger { background: color-mix(in srgb, var(--danger) 15%, transparent); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 32%, transparent); }
+.badge-accent { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 32%, transparent); }
+
+/* ----------------------------------------------------------------- buttons */
+
+button, .btn {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 13px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+button:hover, .btn:hover { border-color: var(--ink); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+button:disabled:hover { border-color: var(--border); }
+
+.btn-danger { background: color-mix(in srgb, var(--danger) 12%, transparent); border-color: color-mix(in srgb, var(--danger) 38%, transparent); color: var(--danger); }
+.btn-ok { background: color-mix(in srgb, var(--ok) 12%, transparent); border-color: color-mix(in srgb, var(--ok) 38%, transparent); color: var(--ok); }
+/* 24px é o alvo mínimo do WCAG 2.2 (critério 2.5.8). Estava em 22 — invisível
+   a olho nu, mas é a diferença entre acertar e errar o clique com o trackpad. */
+.btn-sm { padding: 3px 9px; font-size: 12px; min-height: 24px; }
+
+select, input[type="text"], input[type="number"], textarea {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: -1px;
+  border-color: var(--accent);
+}
+
+.row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.spread { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* ------------------------------------------------------------------ alerts */
+
+.alert {
+  border-radius: var(--radius);
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  border: 1px solid;
+  border-left-width: 3px;
+}
+.alert-danger { background: color-mix(in srgb, var(--danger) 8%, transparent); border-color: color-mix(in srgb, var(--danger) 35%, transparent); }
+.alert-warn { background: color-mix(in srgb, var(--warn) 8%, transparent); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+.alert-info { background: color-mix(in srgb, var(--accent) 7%, transparent); border-color: color-mix(in srgb, var(--accent) 32%, transparent); }
+.alert strong { display: block; margin-bottom: 2px; }
+.alert code {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  background: var(--surface);
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+/* ------------------------------------------------------------------- misc */
+
+.mono { font-family: var(--font-mono), monospace; font-size: 12px; }
+.dim { color: var(--text-dim); }
+.faint { color: var(--text-faint); font-size: 12px; }
+.empty { color: var(--text-faint); font-size: 13px; padding: 26px; text-align: center; }
+
+.msg {
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.convo {
+  white-space: pre-wrap;
+  font-family: var(--font-mono), monospace;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--text-dim);
+  max-height: 210px;
+  overflow-y: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+
+/* column-reverse com a lista invertida faz o scroll nascer no fim: a mensagem
+   mais recente aparece ao abrir, sem JS e sem divergência na hidratação. */
+.chat-scroll {
+  max-height: 58vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 7px;
+  padding: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.bar { height: 4px; border-radius: 2px; background: var(--accent); min-width: 2px; }
+.bar-track { background: var(--surface-2); border-radius: 2px; width: 100%; }
+
+/* Faixa de controles compacta: os ajustes globais não podem empurrar a lista
+   de conversas para fora da primeira tela. */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.control {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+}
+.control > label {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-faint);
+}
+.control-sep { width: 1px; align-self: stretch; background: var(--border); }
+
+/* ------------------------------------------------------------------ agenda */
+
+/* A página inteira preenche a altura: a grade cresce com a janela em vez de
+   estourar a tela ou deixar horas fora de vista. */
+.agenda-fill { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: var(--sp-3) 0 var(--sp-2);
+  flex-wrap: wrap;
+  flex: none;
+}
+
+.week-label { font-weight: 600; font-size: 13px; text-transform: lowercase; }
+
+/* Sete dias espremidos num celular deixariam a coluna estreita demais para ler
+   o horário — abaixo da largura mínima, rola na horizontal. */
+.week {
+  flex: 1;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow-x: auto;
+  /* Sem isto o eixo Y também vira rolável e aparece uma segunda barra. */
+  overflow-y: hidden;
+}
+
+.week-head,
+.week-body {
+  display: grid;
+  grid-template-columns: 40px repeat(7, minmax(76px, 1fr));
+  min-width: 572px;
+}
+
+.week-head {
+  flex: none;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.week-body { flex: 1; min-height: 0; }
+
+.week-day {
+  padding: 5px 6px 4px;
+  border-left: 1px solid var(--border);
+  text-align: center;
+}
+
+.week-dow {
+  font-size: 10px;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.week-num { font-size: 16px; font-weight: 600; line-height: 1.15; }
+
+.week-day.is-today .week-num,
+.week-day.is-today .week-dow { color: var(--accent); }
+
+/* Evento de dia inteiro não cabe na grade de horas — vira uma tira no topo. */
+.week-allday {
+  margin-top: 2px;
+  font-size: 10px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* As horas dividem a altura disponível em partes iguais: nada é cortado, e
+   sobra vazia nenhuma. */
+.week-gutter,
+.week-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.week-gutter { border-right: 1px solid var(--border); }
+
+.week-hour {
+  flex: 1;
+  position: relative;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+}
+
+.week-hour span {
+  position: absolute;
+  top: -6px;
+  right: 5px;
+  font-size: 10px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  background: var(--surface);
+  padding: 0 2px;
+}
+
+.week-col { position: relative; border-left: 1px solid var(--border); }
+
+.week-col.is-today { background: color-mix(in srgb, var(--accent) 4%, transparent); }
+
+.week-slot {
+  flex: 1;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+}
+
+.week-ev {
+  position: absolute;
+  border-radius: 5px;
+  padding: 0 4px;
+  font-size: 11px;
+  line-height: 1.3;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--accent) 17%, var(--surface));
+  border-left: 2px solid var(--accent);
+  color: var(--text);
+}
+
+/* Compromisso vindo de calendário compartilhado só como disponibilidade: o
+   horário é real, o assunto não existe. O cinza diz isso sem precisar de texto. */
+.week-ev.is-busy {
+  background: color-mix(in srgb, var(--text-faint) 15%, var(--surface));
+  border-left-color: var(--text-faint);
+  color: var(--text-dim);
+}
+
+.week-ev-time { font-variant-numeric: tabular-nums; color: var(--text-faint); }
+.week-ev-title { font-weight: 500; }
+
+/* A linha do agora é o que faz a grade parecer viva, e responde "quanto falta
+   para o próximo" sem precisar ler hora nenhuma. */
+.week-now {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1.5px solid var(--accent);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.week-now::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -3.5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Os tempos do ritmo como sequência, não como campos soltos. */
+.ritmo-linha {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-left: 4px;
+  padding-left: 9px;
+  border-left: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+.ritmo-linha b { font-weight: 600; color: var(--text); }
+.ritmo-linha i { color: var(--text-faint); font-style: normal; }
+.ritmo-linha span { cursor: help; }
+
+/* Compromisso fora do expediente: existe, mas não estica a grade por isso. */
+.week-fora {
+  margin-top: 2px;
+  font-size: 10px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  border: 1px dashed var(--border);
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Faixa de avisos: uma linha só, logo abaixo do título da página. */
+.avisos {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-3);
+}
+.avisos .badge { cursor: help; }
+
+.week-hour-fim { top: auto !important; bottom: -6px; }
+
+/* O aviso encostado na borda direita do cabeçalho dos Ajustes. O float mantém
+   o marcador ▶/▼ nativo do <summary>, que um display:flex apagaria. */
+.summary-aviso { float: right; cursor: help; }
+
+/* ------------------------------------------------------------------- fila */
+
+.outbox-fill { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+/*
+ * A tabela é quem rola, e não a página.
+ *
+ * Diferente de `.table-scroll`, que trava em 62vh: aqui a tabela ocupa toda a
+ * altura que sobra. Numa fila de um dia cheio, parar a 62% da tela desperdiça
+ * um terço do espaço e força a rolar mais cedo. O `max-height: none` é o que
+ * desfaz o teto quando as duas classes aparecem juntas.
+ */
+.table-fill {
+  flex: 1;
+  min-height: 160px;
+  max-height: none;
+  overflow-y: auto;
+}
+
+/* O cabeçalho fica grudado no topo para não se perder de vista rolando. */
+.table-fill thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
+}
+
+/* A fronteira entre hoje e o histórico. */
+.linha-corte > td {
+  border-top: 2px solid var(--border) !important;
+}
+
+/* -------------------------------------------------------------- hoje */
+
+/* Separador entre os fatos do dia, na linha da data. */
+.subtitle .sep { margin: 0 7px; color: var(--text-faint); }
+.subtitle b { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* A contagem ao lado do título da seção: diz quantos são sem precisar de uma
+   caixa própria, e some quando é zero — "0" não informa nada que a ausência da
+   lista já não diga. */
+.h2-num {
+  margin-left: 7px;
+  padding: 1px 6px;
+  border-radius: 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* Uma conversa esperando por você. A barra à esquerda distingue à distância
+   do resto do dia, sem depender de ler o título da seção. */
+.pend {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: var(--sp-2) var(--sp-4);
+  margin-bottom: var(--sp-2);
+}
+.pend-head { display: flex; align-items: center; gap: var(--sp-2); }
+.pend-head strong { font-size: 14px; }
+.pend-when { margin-left: auto; white-space: nowrap; }
+.pend-sum { margin-top: var(--sp-1); font-size: 13.5px; line-height: 1.45; }
+
+/* O card inteiro é o alvo do clique, não só o nome. */
+a.pend { display: block; text-decoration: none; color: inherit; }
+a.pend:hover { border-color: var(--accent); background: var(--surface-2); }
+
+/* ------------------------------------------------------------------- marca */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* --------------------------------------------------------------- tema */
+
+.tema {
+  display: flex;
+  border: 1px solid color-mix(in srgb, var(--cream) 20%, transparent);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.tema-btn {
+  flex: 1;
+  /* 24px de altura mínima: abaixo disso o alvo fica menor que o confortável
+     para clicar, e são três botões lado a lado num espaço estreito. */
+  padding: var(--sp-1) 0;
+  min-height: 24px;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: color-mix(in srgb, var(--cream) 55%, transparent);
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.tema-btn:hover {
+  color: var(--cream);
+  background: color-mix(in srgb, var(--cream) 8%, transparent);
+  border-color: transparent;
+}
+.tema-btn.is-on {
+  background: var(--orange);
+  color: #fff;
+}
+
+/* --------------------------------------------------------------- promessas */
+
+.prom {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--text-faint);
+  border-radius: var(--radius);
+  padding: var(--sp-2) var(--sp-4);
+  margin-bottom: var(--sp-2);
+}
+
+/* Prazo estourado: alguém está esperando há mais tempo do que foi combinado. */
+.prom.is-late { border-left-color: var(--danger); }
+
+.prom-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-1);
+}
+.prom-head strong { font-size: 14px; }
+
+.prom-lista { list-style: none; margin: 0; padding: 0; }
+
+.prom-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 3px 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+}
+.prom-item:first-child { border-top: none; }
+
+/* Ponto antes de cada pendência: separa os itens sem precisar de mais borda. */
+.prom-item::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+.prom-item.is-late::before { background: var(--danger); }
+
+.prom-what { flex: 1; min-width: 0; }
+
+.prom-prazo {
+  flex: none;
+  font-size: 11px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+.prom-prazo.is-late { color: var(--danger); }
+
+/* As ações aparecem no hover: sete linhas com dois botões cada viram catorze
+   alvos competindo com o texto que importa. */
+.prom-acoes {
+  flex: none;
+  display: flex;
+  gap: var(--sp-1);
+  opacity: 0;
+  transition: opacity 90ms ease;
+}
+.prom-item:hover .prom-acoes,
+.prom-acoes:focus-within { opacity: 1; }
+
+.h2-num.is-late {
+  background: color-mix(in srgb, var(--danger) 15%, transparent);
+  border-color: color-mix(in srgb, var(--danger) 32%, transparent);
+  color: var(--danger);
+}
+
+/* O desfazer fica discreto: existe para o engano, não para o uso normal. */
+.prom-desfazer {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  flex-wrap: wrap;
+  margin: calc(var(--sp-1) * -1) 0 var(--sp-2);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+/* O histórico recolhido: consulta, não ação do dia. */
+.prom-hist {
+  margin: var(--sp-1) 0 var(--sp-2);
+  padding: var(--sp-2) var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.prom-hist > summary {
+  cursor: pointer;
+  list-style: revert;
+  user-select: none;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+.prom-hist .prom-lista { margin-top: var(--sp-2); }
+/* No histórico as ações ficam sempre visíveis: são poucas linhas e o objetivo
+   de abrir isto costuma ser justamente reabrir alguma. */
+.prom-hist .prom-acoes { opacity: 1; }
+
+/* Mídia dentro da bolha de mensagem. */
+.midia {
+  display: block;
+  max-width: 100%;
+  max-height: 340px;
+  border-radius: 7px;
+  margin-top: 2px;
+}
+.midia-abrir { font-size: 11.5px; }
+
+/* ------------------------------------------------------ cabeçalho da conversa */
+
+.conv-head {
+  flex: none;
+  margin-bottom: var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--sp-3) var(--sp-4);
+}
+
+/* `display: flex` apaga o marcador nativo do summary; o ▸ vem do ::after,
+   à direita, onde não disputa espaço com o avatar. */
+.conv-head > summary {
+  display: flex;
+  align-items: center;
+  /* Folga generosa entre os três blocos — identidade, triagem e estado. Com o
+     gap curto de antes eles se tocavam e a linha virava uma parede de texto. */
+  gap: var(--sp-4);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.conv-head > summary::-webkit-details-marker { display: none; }
+.conv-head > summary::after {
+  content: "▸";
+  color: var(--text-faint);
+  font-size: 11px;
+  transition: transform 120ms ease;
+}
+.conv-head[open] > summary::after { transform: rotate(90deg); }
+
+/* A identidade não encolhe: o nome é o que ancora a página, e espremê-lo para
+   caber mais resumo inverte a prioridade. */
+.conv-id {
+  min-width: 0;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.25;
+  margin-left: calc(var(--sp-2) * -1);
+}
+.conv-id strong { font-size: 15px; letter-spacing: -0.01em; }
+.conv-id .faint { font-size: 11px; }
+
+/* Os badges encostam à direita, antes da seta. */
+.conv-estado {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  flex-wrap: wrap;
+}
+
+/* Aberto, os controles se separam do cabeçalho por uma linha — senão parecem
+   continuação da mesma faixa. */
+.conv-controles {
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--border);
+}
+
+/* A triagem divide a linha com o nome; corta com reticências antes de empurrar
+   os badges de estado para fora. */
+/* A borda à esquerda separa a triagem da identidade sem gastar um traço
+   próprio, e some quando a linha quebra em telas estreitas. */
+.conv-triagem {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  flex: 1;
+  font-size: 12.5px;
+  padding-left: var(--sp-4);
+  border-left: 1px solid var(--border);
+}
+.conv-triagem .dim {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.conv-triagem .badge { flex: none; }
+.conv-estado { flex: none; }
+
+/* Abaixo de ~900px a triagem desce para a linha de baixo em vez de espremer o
+   nome e os badges de estado. */
+@media (max-width: 900px) {
+  .conv-head > summary { flex-wrap: wrap; }
+  .conv-triagem {
+    order: 3;
+    flex-basis: 100%;
+    padding-left: 0;
+    border-left: none;
+    padding-top: var(--sp-2);
+  }
+}
+
+/* Uma regra por linha: botão de estado, nome, explicação. */
+.regras { display: flex; flex-direction: column; }
+.regra {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) 0;
+  border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+}
+.regra:first-child { border-top: none; }
+.regra > button { flex: none; width: 82px; }
+.regra-nome { flex: none; width: 118px; font-weight: 500; font-size: 13px; }
+.regra-exp { flex: 1; min-width: 0; }
+
+/* Liberada é exceção, e precisa saltar aos olhos entre as bloqueadas. */
+.regra.is-off .regra-nome { color: var(--danger); }
+
+/* Assunto desligado: continua legível, mas sai do primeiro plano. */
+.assunto.is-off { opacity: 0.6; }
+.assunto.is-off strong::after {
+  content: " · fora das respostas";
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--text-faint);
+}

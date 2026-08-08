@@ -1,0 +1,15 @@
+node_modules/
+.env
+*.log
+
+# Estado do Zelo — contém histórico de conversas e rascunhos.
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Next.js
+.next/
+out/
+
+.DS_Store

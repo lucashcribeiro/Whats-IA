@@ -1,0 +1,25 @@
+{
+  "name": "@zelo/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./bridge": "./src/bridge.ts",
+    "./store": "./src/store.ts",
+    "./config": "./src/config.ts",
+    "./types": "./src/types.ts",
+    "./usage": "./src/usage.ts",
+    "./contacts": "./src/contacts.ts",
+    "./agents": "./src/agents.ts",
+    "./categories": "./src/categories.ts",
+    "./calendar": "./src/calendar.ts",
+    "./eval": "./src/eval.ts",
+    "./promises": "./src/promises.ts",
+    "./redact": "./src/redact.ts",
+    "./knowledge": "./src/knowledge.ts",
+    "./blocks": "./src/blocks.ts",
+    "./auth": "./src/auth.ts",
+    "./providers": "./src/providers.ts"
+  }
+}

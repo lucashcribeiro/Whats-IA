@@ -1,0 +1,22 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "zelo",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@zelo/web", "exec", "next", "dev"],
+      "port": 3001,
+      "autoPort": true
+    },
+    {
+      "name": "zelo-demo",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@zelo/web", "dev"],
+      "port": 3000,
+      "env": {
+        "ZELO_BRIDGE_DB": "data/demo-messages.db",
+        "ZELO_DB": "data/demo-zelo.db"
+      }
+    }
+  ]
+}

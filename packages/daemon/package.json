@@ -1,0 +1,15 @@
+{
+  "name": "@zelo/daemon",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@zelo/core": "workspace:*"
+  },
+  "exports": {
+    "./calendar-sync": "./src/calendar-sync.ts",
+    "./prompts": "./src/prompts.ts",
+    "./gemini": "./src/gemini.ts",
+    "./openai": "./src/openai.ts"
+  }
+}
